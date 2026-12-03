@@ -1,1 +1,0 @@
-# Itcompany_analysis-
