@@ -1,0 +1,49 @@
+use it_company;
+show tables;
+#--------1. Display all records from the Employees table.
+select * from employees;
+#-------2. Display only Employee_Name, Department and Salary for all employees.
+select Employee_name,department,salary from employees;
+#------3. Find all employees who work in the Data Science department
+select * from employees where department = 'data science';
+#-------4. Display employees whose salary is greater than ■60,000 AND who joined after 1 January 2024
+select * from employees where salary > 60000 and Joining_Date > 01-01-2024;
+#------5. Find employees who work in either the HR or AI Research department.
+select * from employees where Department = 'HR' or Department = 'AI RESEARCH';
+#------6. Display employees who are NOT working in the HR department.
+select * from employees where Department <> 'HR';
+#------7. Find employees whose salary is BETWEEN ■50,000 and ■80,000 (inclusive).
+select * from employees where Salary between 50000 and 80000;
+#------8. Display employees who work in Data Science, DevOps or HR using the IN operator.
+select * from employees where Department IN ('Data science','devops','HR');
+#------9. Display the unique department names using DISTINCT.
+select distinct department from employees;
+#------10. Display all employees in descending order of salary. Show only the top five records using LIMIT.
+select * from employees order by Salary desc limit 5;
+#-------11. Count the total number of employees in the company using COUNT().
+select count(*) Total_Employees from employees;
+#-------12. Calculate the total salary expenditure of all employees using SUM().
+select sum(salary) Total_Salary from employees;
+#-------13. Find the average salary using AVG(), and round the result to two decimal places using ROUND().
+select round(avg(salary),2) average_salary from employees;
+#-------14. Find the highest and lowest salaries in the company using MAX() and MIN().
+select max(salary) highest_salary,min(salary) lowest_salary from employees;
+#-------15. Count how many employees work in each department using GROUP BY.
+select department,COUNT(*) employee_count from employees group by department;
+#------16. Display each department's average salary, sorted from highest to lowest average salary.
+select Department,round(avg(salary),1) Average_salary from employees group by Department order by Average_salary desc;
+#------17. Display departments that have more than two employees using HAVING.
+select department,count(*) employee_count from employees group by department having count(*) > 2;
+#--------18. Use CONCAT() to display each employee's name and department together in one column, separated by a hyphen.
+select concat(employee_name,'_',department) as employee_info from employees;
+#-----19. Write an UPDATE statement to increase the salary of employees in the Data Science department by ■2,000. Verify the target rows first.
+select * from employees where department = 'data science';
+set SQL_SAFE_UPDATES =0;
+update employees set salary = salary+2000 where department = 'data science';
+select * from employees where department = 'data science';
+#------20. Write separate practice statements to: (a) DELETE the record with Employee_ID 'DS-069'; (b) use ALTER TABLE to add Email VARCHAR(100); and (c) rename Employees to Employee_Details. Do not run these operations on your original dataset.
+select * from employees where employee_id = 'DS-069';
+delete from employees where employee_id = 'DS-069';
+alter table employees add email varchar(100);
+rename table employees to employee_details;
+
